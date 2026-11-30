@@ -598,3 +598,55 @@ select option {
 .graph-panel .graph-labels[open] { flex: 0 0 auto; overflow: visible; }
 .graph-panel .graph-labels[open] ul { height: 130px; max-height: 130px; min-height: 130px; flex: none; overflow-y: scroll; margin-bottom: 0; }
 .graph-panel .state-svg { flex: 1 1 0; width: 100%; min-height: 0; max-height: 290px; }
+
+/* Readable supporting type across the laboratory and results panels. */
+.lab-page .eyebrow, .result-stats .eyebrow { font-size: 11px; letter-spacing: 1px; }
+.lab-page .small, .editor-scroll > .small, .lab-page .experiment-description { font-size: 13px; }
+.lab-page .field, .lab-page .field > span { font-size: 13px; }
+.lab-page .field small, .lab-page .field > span small,
+.lab-page .input-feedback, .lab-page .tape-caption,
+.lab-page .last-transition code, .lab-page .speed-control,
+.lab-page .outcome-strip p, .lab-page .editor-bottom > p,
+.lab-page .rules-heading .small { font-size: 12px; }
+.lab-page .tape-edge-label { font-size: 11px; letter-spacing: 1px; color: #aeb8b2; }
+.lab-page .cell-index { font-size: 11px; color: #aeb8b2; }
+.lab-page .head-marker span { font-size: 10px; letter-spacing: 1px; }
+.lab-page .safety-note, .lab-page .preset-note, .lab-page .state-key,
+.lab-page .editor-panel .tag, .lab-footer { font-size: 11px; letter-spacing: .4px; }
+.lab-page .status, .lab-page .rules-table th { font-size: 12px; }
+.lab-page .definition-fields input, .lab-page .state-fields select,
+.lab-page .rules-table select, .lab-page .speed-control select { font-size: 12px; }
+.lab-page .control-buttons .button, .lab-page .outcome-strip .button,
+.lab-page .add-rule, .lab-page .graph-labels summary { font-size: 12px; }
+.lab-page .graph-labels li, .lab-page .graph-fallback li,
+.trace-table, .trace-table th, .trace-table .empty-trace { font-size: 12px; }
+.lab-page .graph-node .reject-cross { font-size: 10px; }
+.lab-page .brand-small small { font-size: 10px; letter-spacing: 1px; }
+.speed-control .select-shell, .lab-page .speed-control select { width: 135px; }
+.lab-page .sim-controls { flex-wrap: wrap; gap: 12px; }
+.lab-page .editor-panel .tag { white-space: normal; max-width: 130px; line-height: 1.5; }
+.lab-page .rules-table { min-width: 490px; }
+.lab-page .editor-scroll .rules-scroll { overflow-x: auto; }
+.lab-page .simulation-panel .input-feedback { min-height: 44px; }
+@media (max-width: 600px) {
+  .lab-page .simulation-panel { height: 980px; }
+  .lab-page .tape-edge-label { font-size: 10px; letter-spacing: .3px; }
+  .lab-page .section-heading { flex-wrap: wrap; }
+  .lab-page .state-key { gap: 8px; }
+}
+
+/* Extra breathing room for the larger supporting text. */
+.lab-grid > .simulation-panel, .lab-grid .simulation-panel,
+.lab-grid > .editor-panel { height: 830px; padding-bottom: 28px; }
+.lab-grid .simulation-panel .outcome-strip { margin-top: auto; }
+.lab-grid .simulation-panel .sim-controls { margin-bottom: 18px; }
+.lab-grid .simulation-panel .safety-note { margin-top: 18px; }
+.lab-grid > .graph-panel, .lab-grid .graph-panel,
+.lab-grid > .trace-panel { height: 610px; padding-bottom: 24px; }
+@media (max-width: 1000px) {
+  .lab-grid .simulation-panel, .lab-grid > .editor-panel { height: 870px; }
+}
+@media (max-width: 600px) {
+  .lab-grid .simulation-panel { height: 1050px; }
+  .lab-grid > .editor-panel { height: 900px; }
+}
