@@ -53,7 +53,7 @@ export default function StateDiagram({ definition, configuration }) {
           <title>{state}{configuration.state === state ? ' — current state' : ''}</title>
         </g>)}
       </svg>
-      <details className="graph-labels" open><summary>Read transition labels <span>{transitions.length} rules</span></summary><ul>{transitions.map((rule, index) => <li className={highlighted(rule) ? 'active-rule' : ''} key={index}><code>{rule.from} → {rule.to}</code><code>{describeRule(rule)}{highlighted(rule) ? ' · last' : ''}</code></li>)}</ul></details>
+      <details className="graph-labels" open><summary>Read transition labels <span>{transitions.length} rules</span></summary><ul tabIndex={0} aria-label="Transition labels, scroll to see all rules">{transitions.map((rule, index) => <li className={highlighted(rule) ? 'active-rule' : ''} key={index}><code>{rule.from} → {rule.to}</code><code>{describeRule(rule)}{highlighted(rule) ? ' · last' : ''}</code></li>)}</ul></details>
     </>}
   </div>;
 }

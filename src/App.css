@@ -463,3 +463,138 @@ table { border-collapse: collapse; width: 100%; text-align: left; }
 @media (prefers-reduced-motion: reduce) {
   *, *:before, *:after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* Shared dropdown theme, including the browser-rendered option picker. */
+select {
+  accent-color: var(--brass);
+  cursor: pointer;
+}
+select option {
+  background: var(--panel);
+  color: var(--cream);
+}
+@supports (appearance: base-select) {
+  select,
+  select::picker(select) {
+    appearance: base-select;
+  }
+  select {
+    align-items: center;
+    gap: 8px;
+  }
+  select::picker-icon {
+    color: var(--brass);
+    transition: rotate 180ms;
+  }
+  select:open::picker-icon { rotate: 180deg; }
+  select:open { border-color: var(--brass); }
+  select::picker(select) {
+    background: var(--panel);
+    color: var(--cream);
+    border: 1px solid var(--brass);
+    border-radius: 0;
+    padding: 4px;
+    margin-block: 5px;
+    max-height: 280px;
+    overflow-y: auto;
+    box-shadow: 0 12px 30px #0008;
+    font-family: var(--mono);
+    font-size: 12px;
+    scrollbar-color: var(--brass) var(--ink);
+    scrollbar-width: thin;
+  }
+  select option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 34px;
+    padding: 8px 10px;
+    cursor: pointer;
+  }
+  select option:hover,
+  select option:focus-visible {
+    background: #302b25;
+    color: #f0dfc7;
+    outline: none;
+  }
+  select option:checked {
+    background: #403426;
+    color: #ecd2ad;
+  }
+  select option::checkmark { color: #c7aa83; }
+}
+/* Lucide indicators stay centered at every dropdown size. */
+.select-shell { position: relative; display: inline-flex; min-width: 0; width: 100%; vertical-align: middle; }
+.select-shell select { appearance: none; padding-right: 28px; width: 100%; text-overflow: ellipsis; }
+.select-chevron { position: absolute; right: 9px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--brass); transition: transform 180ms, color 180ms; }
+.select-shell:focus-within .select-chevron { color: #ecd2ad; }
+.select-shell:has(select:open) .select-chevron { transform: translateY(-50%) rotate(180deg); }
+.preset-select .select-shell { width: auto; max-width: 100%; }
+.preset-select .select-shell select { padding-right: 32px; }
+.speed-control .select-shell { width: 117px; }
+.state-fields .select-shell select, .rules-table .select-shell select { padding-right: 24px; }
+.rules-table .select-chevron { right: 6px; width: 12px; height: 12px; }
+@supports (appearance: base-select) {
+  .select-shell select { appearance: base-select; }
+  .select-shell select::picker-icon { display: none; }
+}
+@media (max-width: 600px) {
+  .preset-select .select-shell { width: 100%; }
+}
+
+/* Stable laboratory rows; results never shift the surrounding panels. */
+.lab-grid { align-items: stretch; }
+.execution-column { display: contents; }
+.simulation-panel { grid-column: 1; grid-row: 1; height: 760px; display: flex; flex-direction: column; overflow: visible; }
+.editor-panel { grid-column: 2; grid-row: 1; height: 760px; display: flex; flex-direction: column; min-height: 0; }
+.editor-panel > .section-heading { flex-shrink: 0; }
+.editor-scroll { flex: 1; min-height: 0; overflow: auto; padding-right: 8px; scrollbar-gutter: stable; scrollbar-color: #80715b #0a1216; scrollbar-width: thin; }
+.editor-scroll > .small { font-size: 11px; margin-bottom: 18px; }
+.editor-scroll .rules-scroll { max-height: none; overflow: visible; }
+.editor-bottom { flex-shrink: 0; margin-top: 16px; }
+.simulation-panel .outcome-strip { margin-top: auto; min-height: 94px; flex-shrink: 0; }
+.simulation-panel .safety-note { margin-bottom: 0; flex-shrink: 0; }
+.simulation-panel .experiment-description { min-height: 42px; }
+.simulation-panel .input-feedback { min-height: 38px; overflow-wrap: anywhere; }
+.simulation-panel .inline-note { margin: 4px 0; font-size: 10px; }
+.machine-metrics strong, .last-transition code { overflow-wrap: anywhere; }
+.graph-panel { grid-column: 1; grid-row: 2; }
+.lab-grid > .trace-panel { grid-column: 2; grid-row: 2; }
+.graph-panel, .lab-grid > .trace-panel { height: 570px; min-height: 0; display: flex; flex-direction: column; }
+.graph-panel > .section-heading, .trace-panel > .section-heading { flex-shrink: 0; }
+.graph-panel .diagram-region { flex: 1; min-height: 0; overflow: auto; scrollbar-color: #80715b #0a1216; scrollbar-width: thin; }
+.lab-grid > .trace-panel .trace-scroll { flex: 1; min-height: 0; max-height: none; overflow: auto; }
+.trace-table { min-width: 510px; }
+@media (max-width: 1000px) {
+  .lab-grid { grid-template-columns: minmax(0, 1fr); }
+  .simulation-panel { grid-column: 1; grid-row: 1; height: 800px; }
+  .editor-panel { grid-column: 1; grid-row: 2; }
+  .graph-panel { grid-column: 1; grid-row: 3; }
+  .lab-grid > .trace-panel { grid-column: 1; grid-row: 4; }
+}
+@media (max-width: 600px) {
+  .simulation-panel { height: 920px; }
+  .simulation-panel .outcome-strip { min-height: 140px; }
+}
+
+/* Keep the map still; only its transition list scrolls. */
+.graph-panel .diagram-region { overflow: hidden; display: flex; flex-direction: column; }
+.graph-panel .state-key { flex-shrink: 0; }
+.graph-panel .state-svg { flex: 0 1 290px; min-height: 0; }
+.graph-panel .graph-labels { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.graph-panel .graph-labels:not([open]) { flex: 0; }
+.graph-panel .graph-labels summary { flex-shrink: 0; }
+.graph-panel .graph-labels ul { flex: 1; min-height: 0; max-height: none; overflow: auto; scrollbar-color: #80715b #0a1216; scrollbar-width: thin; }
+.graph-panel .graph-labels:not([open]) ul { display: none; }
+.graph-panel .graph-fallback { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.graph-panel .graph-fallback ul { flex: 1; min-height: 0; max-height: none; overflow: auto; }
+
+/* Bound the labels explicitly: details contents must not grow beyond the panel. */
+.graph-panel .graph-labels[open] { display: block; flex: 1; min-height: 0; overflow: hidden; }
+.graph-panel .graph-labels[open] ul { height: calc(100% - 30px); max-height: none; overflow-y: auto; overflow-x: auto; scrollbar-gutter: stable; padding-right: 6px; }
+.graph-panel .graph-labels li { flex-shrink: 0; }
+
+/* Explicit list height avoids percentage sizing inside native details content. */
+.graph-panel .graph-labels[open] { flex: 0 0 auto; overflow: visible; }
+.graph-panel .graph-labels[open] ul { height: 130px; max-height: 130px; min-height: 130px; flex: none; overflow-y: scroll; margin-bottom: 0; }
+.graph-panel .state-svg { flex: 1 1 0; width: 100%; min-height: 0; max-height: 290px; }
